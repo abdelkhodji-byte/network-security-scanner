@@ -317,47 +317,4 @@ python manage.py test
 
 Run tests without creating scans against real networks. Use test doubles/mocks for Nmap, Nuclei, WhatWeb, Groq, and filesystem side effects.
 
-**Verified:** `python manage.py test` — **29 tests passed**; system check identified no issues.
-
-## Security and Data Hygiene
-
-Before publishing or deploying:
-
-1. **Rotate/revoke every credential that was ever committed, printed, or placed in `.env`**, especially any previously exposed Groq key. Source no longer hardcodes it, but exposure isn't undone by a source patch.
-2. Remove secrets from Git history, not just the latest commit.
-3. Move `SECRET_KEY`, `GROQ_API_KEY`, and deployment settings to environment variables or a secrets manager.
-4. Replace `DEBUG=True`, `ALLOWED_HOSTS=["*"]`, and insecure keys.
-5. Review every scan/report permission; object-level authorization must prevent access to other users' results.
-6. Run scans only against authorized private/internal or explicitly permitted targets.
-7. Review shell-out code, generated commands, output rendering, upload handling, and third-party scanner updates.
-8. Do not publish generated `pentest_reports`, scan results, database contents, logs, or customer data.
-9. Keep reports access-controlled and apply retention policies.
-10. Use `.gitignore`, dependency scanning, secret scanning, tests, CI, backups, and a security review.
-
-### Do not commit
-
-```text
-.env
-.venv/
-.venv-1/
-venv/
-path/
-__pycache__/
-*.pyc
-db.sqlite3
-*.sqlite3
-.DS_Store
-pentest_reports/
-media/
-logs/
-scan_results/
-```
-
-## Current Limitations
-
-- Development configuration is not production-hardened.
-- SQLite is intended for development unless separately configured.
-- Some scan modules depend on external tools and require elevated scanning privileges in real environments.
-- `scan.sh` contains additional standalone offensive/reconnaissance capabilities; do not invoke it on unauthorized targets. The DRF API exposes a restricted module set.
-- AI chatbot requires `GROQ_API_KEY`, `requests`, and compliant handling of sensitive data.
 
