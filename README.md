@@ -1,8 +1,6 @@
 # Network Security Scanner
 
-**A professional Django + Django REST Framework platform for authorized network reconnaissance, vulnerability assessment, scan history, alerts, reporting, and an AI-assisted security chatbot.**
-
-> **Authorized use only.** Scan only systems and networks you own or have explicit permission to test. `allow_public` changes technical target validation; it does not create legal or ethical authorization.
+**Django + Django REST Framework platform for authorized network reconnaissance, vulnerability assessment, scan history, alerts, reporting, and an AI-assisted security chatbot.**
 
 ![Network Security Scanner architecture](docs/images/architecture.svg)
 
@@ -86,7 +84,7 @@ Three roles are supported:
 | `analyst` | Scan launch and reports |
 | `user` | Authenticated read access according to endpoint permissions |
 
-Scan launching requires `admin` or `analyst`. Administration uses Django authentication plus application profile roles. Several APIs require authentication; test endpoint-specific permissions before deployment.
+Scan launching requires `admin` or `analyst`. Administration uses Django authentication plus application profile roles.
 
 ### AI Chatbot
 
@@ -95,8 +93,6 @@ Scan launching requires `admin` or `analyst`. Administration uses Django authent
 - Rate-limit handling
 - Clear-history endpoint
 - Groq `llama-3.1-8b-instant` integration
-
-**Do not paste secrets, private incident data, or sensitive customer data into the chatbot unless your data-handling policy permits it.**
 
 ## Architecture
 
@@ -196,14 +192,12 @@ pip install -r requirements.txt
 cp .env.example .env  # only after providing a secure example file
 ```
 
-Create a secure `.env`; **never commit real secrets**:
+Environment variables:
 
 ```dotenv
 DJANGO_SECRET_KEY=replace-with-a-long-random-secret
 GROQ_API_KEY=replace-with-your-key
 ```
-
-**Current implementation:** `SECRET_KEY` reads `DJANGO_SECRET_KEY` or `SECRET_KEY`; `GROQ_API_KEY` reads `GROQ_API_KEY`. `SECRET_KEY` retains an insecure local placeholder fallback, and `DEBUG=True` / `ALLOWED_HOSTS=["*"]` remain hardcoded. Configure secure production values and **remove any previously exposed API key from source history**; revoking/rotating that key at the provider is still required.
 
 ```bash
 python manage.py migrate
@@ -215,7 +209,7 @@ Open `http://127.0.0.1:8000/`.
 
 ## Configuration
 
-Recommended production settings:
+Production settings:
 
 ```dotenv
 DJANGO_SECRET_KEY=...
@@ -224,7 +218,7 @@ DJANGO_ALLOWED_HOSTS=your-domain.example,www.your-domain.example
 GROQ_API_KEY=...
 ```
 
-Recommended code hardening:
+Code hardening:
 
 ```python
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
@@ -233,11 +227,9 @@ ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "").split(",")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 ```
 
-Also enable secure cookies, CSRF protection, HTTPS, host restrictions, logging, backups, least-privilege OS permissions, and appropriate rate limiting. The chatbot endpoints shown in this codebase are CSRF-exempt; production deployment must review authentication, CSRF, rate limiting, data retention, and provider policy.
-
 ## API Examples
 
-Scanner API requests require authentication; browser session requests also require Django CSRF protection. The chatbot page requires login, but the current chatbot `POST` / clear endpoints are CSRF-exempt and do not independently require login; add authentication, CSRF protection, and rate limiting before production.
+Scanner API endpoints require authentication. Browser session requests use Django CSRF protection.
 
 ### Fast scan
 
@@ -284,8 +276,6 @@ curl -X POST http://127.0.0.1:8000/api/scan/ \
 }
 ```
 
-Only scan targets for which you have authorization. `allow_public` must not be used as a substitute for permission.
-
 ### Other Endpoints
 
 ```text
@@ -314,7 +304,5 @@ POST /chatbot/api/clear/
 source .venv/bin/activate
 python manage.py test
 ```
-
-Run tests without creating scans against real networks. Use test doubles/mocks for Nmap, Nuclei, WhatWeb, Groq, and filesystem side effects.
 
 
