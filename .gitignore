@@ -1,0 +1,43 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+
+# Python
+.venv/
+.venv-1/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Accidentally created environments / caches
+path/
+.cache/
+
+# Databases
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# Security scan output and generated reports
+pentest_reports/
+scan_results/
+reports/
+logs/
+media/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo

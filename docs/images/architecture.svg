@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Network Security Scanner architecture</title>
+  <desc id="desc">Django dashboard and API connected to authentication, scan validation, scan orchestration, Nmap, web scanners, database, reports, alerts, and AI chatbot.</desc>
+  <rect width="1400" height="760" fill="#07111f"/>
+  <defs>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #f4f8ff; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #9fb3c8; }
+      .box { fill: #102238; stroke: #35b8ff; stroke-width: 1.5; rx: 12; }
+      .box2 { fill: #142a32; stroke: #43d99f; stroke-width: 1.5; rx: 12; }
+      .box3 { fill: #1d1835; stroke: #a78bfa; stroke-width: 1.5; rx: 12; }
+      .label { font: 700 18px Arial, sans-serif; fill: #f4f8ff; }
+      .small { font: 14px Arial, sans-serif; fill: #c4d4e5; }
+      .arrow { stroke: #5ba7d1; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .group { fill: none; stroke: #29445c; stroke-width: 1; stroke-dasharray: 5 5; rx: 16; }
+      .group-label { font: 700 14px Arial, sans-serif; fill: #75d7ff; letter-spacing: 1px; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#5ba7d1"/>
+    </marker>
+  </defs>
+
+  <text class="title" x="40" y="48">Network Security Scanner</text>
+  <text class="subtitle" x="40" y="76">Django + DRF · Authorized reconnaissance · Modular scanning · Reporting</text>
+
+  <rect class="box" x="490" y="110" width="420" height="80"/>
+  <text class="label" x="700" y="142" text-anchor="middle">Browser Dashboard</text>
+  <text class="small" x="700" y="166" text-anchor="middle">Scan · History · Alerts · Stats · Reports · Chat</text>
+
+  <rect class="box" x="490" y="230" width="420" height="80"/>
+  <text class="label" x="700" y="262" text-anchor="middle">Django + DRF API</text>
+  <text class="small" x="700" y="286" text-anchor="middle">Authentication · RBAC · Validation · Persistence</text>
+
+  <path class="arrow" d="M700 190 V230"/>
+  <path class="arrow" d="M700 310 V370"/>
+
+  <rect class="box" x="490" y="370" width="420" height="90"/>
+  <text class="label" x="700" y="403" text-anchor="middle">ScanOrchestrator</text>
+  <text class="small" x="700" y="427" text-anchor="middle">Modular scans · Error recovery · Partial results</text>
+  <text class="small" x="700" y="447" text-anchor="middle">Scan timing · Result aggregation</text>
+
+  <rect class="group" x="40" y="340" width="390" height="330"/>
+  <text class="group-label" x="58" y="365">SCANNING ENGINES</text>
+  <rect class="box2" x="60" y="390" width="160" height="62"/><text class="label" x="140" y="418" text-anchor="middle">Nmap</text><text class="small" x="140" y="438" text-anchor="middle">Ports · services · vuln</text>
+  <rect class="box2" x="250" y="390" width="160" height="62"/><text class="label" x="330" y="418" text-anchor="middle">WhatWeb</text><text class="small" x="330" y="438" text-anchor="middle">Technology detection</text>
+  <rect class="box2" x="60" y="480" width="160" height="62"/><text class="label" x="140" y="508" text-anchor="middle">Nuclei</text><text class="small" x="140" y="528" text-anchor="middle">Web checks</text>
+  <rect class="box2" x="250" y="480" width="160" height="62"/><text class="label" x="330" y="508" text-anchor="middle">Specialized</text><text class="small" x="330" y="528" text-anchor="middle">SMB · RDP · SSH...</text>
+  <rect class="box2" x="60" y="570" width="350" height="62"/><text class="label" x="235" y="598" text-anchor="middle">Validation + Safe subprocess</text><text class="small" x="235" y="618" text-anchor="middle">IPv4 · CIDR · ports · allowed modules · shell=False</text>
+
+  <rect class="group" x="970" y="340" width="390" height="330"/>
+  <text class="group-label" x="988" y="365">RESULTS + DELIVERY</text>
+  <rect class="box3" x="990" y="390" width="160" height="62"/><text class="label" x="1070" y="418" text-anchor="middle">SQLite</text><text class="small" x="1070" y="438" text-anchor="middle">Scans · alerts · users</text>
+  <rect class="box3" x="1180" y="390" width="160" height="62"/><text class="label" x="1260" y="418" text-anchor="middle">Statistics</text><text class="small" x="1260" y="438" text-anchor="middle">Risk · history</text>
+  <rect class="box3" x="990" y="480" width="160" height="62"/><text class="label" x="1070" y="508" text-anchor="middle">PDF Reports</text><text class="small" x="1070" y="528" text-anchor="middle">ReportLab</text>
+  <rect class="box3" x="1180" y="480" width="160" height="62"/><text class="label" x="1260" y="508" text-anchor="middle">HTML Reports</text><text class="small" x="1260" y="528" text-anchor="middle">Audit + network</text>
+  <rect class="box3" x="990" y="570" width="350" height="62"/><text class="label" x="1165" y="598" text-anchor="middle">ScanAlerts + Remediation</text><text class="small" x="1165" y="618" text-anchor="middle">Severity · findings · recommendations</text>
+
+  <path class="arrow" d="M490 415 H430 V420"/>
+  <path class="arrow" d="M490 425 H430 V425"/>
+  <path class="arrow" d="M490 410 H430 V410"/>
+  <path class="arrow" d="M910 415 H970 V420"/>
+  <path class="arrow" d="M910 425 H970 V425"/>
+  <path class="arrow" d="M910 410 H970 V410"/>
+  <path class="arrow" d="M910 445 H930 V450 H970"/>
+  <path class="arrow" d="M910 435 H950 V440 H970"/>
+
+  <rect class="box3" x="490" y="540" width="420" height="80"/>
+  <text class="label" x="700" y="572" text-anchor="middle">AI Chatbot</text>
+  <text class="small" x="700" y="596" text-anchor="middle">Security assistance · Conversation history · Groq API</text>
+  <path class="arrow" d="M700 460 V540"/>
+
+  <text class="small" x="40" y="730">Use only on systems and networks you are explicitly authorized to test. Keep secrets, generated reports, and scan data out of source control.</text>
+</svg>
