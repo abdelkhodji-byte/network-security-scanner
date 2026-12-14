@@ -361,6 +361,3 @@ scan_results/
 - `scan.sh` contains additional standalone offensive/reconnaissance capabilities; do not invoke it on unauthorized targets. The DRF API exposes a restricted module set.
 - AI chatbot requires `GROQ_API_KEY`, `requests`, and compliant handling of sensitive data.
 
-## License
-
-No license has been selected. Choose an appropriate open-source license (for example MIT, Apache-2.0, or GPL-3.0) before publishing, or keep the repository private.
