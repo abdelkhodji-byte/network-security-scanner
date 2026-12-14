@@ -8,65 +8,9 @@
 
 ## Screenshots
 
-> **Screenshot scope note:** The supplied images show a broader SOC dashboard with assets, incidents, log import, alerts, and attack simulations, alongside views related to this scanner. They are included as project context. Only the **Enterprise Recon Modules** view below maps directly to the scanning source code in this repository.
-
-### SOC dashboard overview
-
-![SOC dashboard overview](docs/images/dashboard.png)
-
-*Dashboard showing alert trends, open incidents, monitored assets, detection rules, and recent security events.*
-
-### Security operations login
-
-![Security operations login](docs/images/login.png)
-
-*Authentication screen for the security operations console.*
-
-### Alert monitoring
-
-![Alert monitoring](docs/images/alerts.png)
-
-*Detection alerts with severity, alert type, source IP, status, and filtering.*
-
-![Alert detail and evidence](docs/images/alertdetail.png)
-
-*Detailed alert view with rule information, severity, status, IP metadata, related events, and evidence.*
-
-### Incident investigations
-
-![Incident investigations](docs/images/incident.png)
-
-*Incident queue with severity, status, type, source IP, creation date, and filtering.*
-
-### Monitored assets
-
-![Monitored assets](docs/images/assets.png)
-
-*Asset inventory showing hostnames, IP addresses, operating systems, asset types, and status.*
-
-### Log import and analysis
-
-![Log import and analysis](docs/images/import.png)
-
-*Log-file import view with expected event format and recognized event types.*
-
-### Attack simulations
-
-![Attack simulations](docs/images/simul.png)
-
-*Detection-testing scenarios with target IP, generated events, simulation history, status, and alert counts.*
-
-### Reports
-
-![Reports and export](docs/images/report.png)
-
-*Reporting view with total events, open alerts, incidents, severity breakdown, and PDF export.*
-
-### Network scanner modules
-
 ![Enterprise recon modules](docs/images/additional_view.png)
 
-*Modular reconnaissance interface for CIDR targets and selective network/security modules. This view corresponds to the scanning functionality in this repository.*
+*Modular reconnaissance interface for CIDR targets and selective network/security modules.*
 
 ## Overview
 
