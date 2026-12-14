@@ -360,7 +360,6 @@ scan_results/
 - Some scan modules depend on external tools and require elevated scanning privileges in real environments.
 - `scan.sh` contains additional standalone offensive/reconnaissance capabilities; do not invoke it on unauthorized targets. The DRF API exposes a restricted module set.
 - AI chatbot requires `GROQ_API_KEY`, `requests`, and compliant handling of sensitive data.
-- No project screenshot was present in the repository; a professional architecture diagram can supplement a real redacted dashboard screenshot.
 
 ## License
 
